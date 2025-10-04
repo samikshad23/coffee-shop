@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Payment method for your Coffee Shop order">
+    <title>Payment - Coffee Shop</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/payment.css">
+    <script>
+        function togglePaymentMethod() {
+            const paymentMethod = document.getElementById('payment-method').value;
+            const paymentDetails = document.getElementById('payment-details');
+            const addressDetails = document.getElementById('address-details');
+            
+            if (paymentMethod === 'cash-on-delivery') {
+                paymentDetails.style.display = 'none';
+                addressDetails.style.display = 'block';
+            } else {
+                paymentDetails.style.display = 'block';
+                addressDetails.style.display = 'none';
+            }
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/home.html">Home</a></li>
+                <li><a href="/menu.html">Menu</a></li>
+                <li><a href="/aboutus.html">About Us</a></li>
+                <li><a href="/contactus.html">Contact Us</a></li>
+                <li><a href="/address.html">Address</a></li>
+                <li><a href="/order.html">Order here</a></li>
+                <li><a href="/login.html">Login</a></li>
+                <li><a href="/payment.html">Payment</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="payment" class="payment-section">
+        <div class="payment-content">
+            <h1>Payment Method</h1>
+            <p>Please provide your payment details to complete the order.</p>
+
+            <form action="/process_payment.php" method="POST">
+                <label for="payment-method">Payment Method:</label>
+                <select id="payment-method" name="payment-method" required onchange="togglePaymentMethod()">
+                    <option value="credit-card">Credit Card</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="apple-pay">Apple Pay</option>
+                    <option value="cash-on-delivery">Cash on Delivery (COD)</option>
+                </select>
+
+                
+                <div id="payment-details">
+                    <label for="cardholder-name">Cardholder Name:</label>
+                    <input type="text" id="cardholder-name" name="cardholder-name" required>
+
+                    <label for="card-number">Card Number:</label>
+                    <input type="text" id="card-number" name="card-number" required>
+
+                    <label for="expiry-date">Expiry Date:</label>
+                    <input type="text" id="expiry-date" name="expiry-date" required placeholder="MM/YY">
+
+                    <label for="cvv">CVV:</label>
+                    <input type="text" id="cvv" name="cvv" required>
+                </div>
+
+                
+                <div id="address-details" style="display: none;">
+                    <label for="customer-name">Name:</label>
+                    <input type="text" id="customer-name" name="customer-name" required>
+
+                    <label for="address">Address:</label>
+                    <input type="text" id="address" name="address" required>
+
+                    <label for="phone">Phone Number:</label>
+                    <input type="text" id="phone" name="phone" required>
+                </div>
+
+                <button type="submit">Pay Now</button>
+            </form>
+        </div>
+    </section>
+
+</body>
+</html>

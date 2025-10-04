@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/index.css">
+    
+
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/home.html">Home</a></li>
+                <li><a href="/menu.html">Menu</a></li>
+                <li><a href="/aboutus.html">About Us</a></li>
+                <li><a href="/contactus.html">Contact Us</a></li>
+                <li><a href="/address.html">Address</a></li>
+                <li><a href="/order.html">Order here</a></li>
+            </ul>
+        </nav>
+    </header>
+    <script>
+        
+        let menuItems = {
+            "Espresso": 200,
+            "Americano": 150,
+            "Cappuccino": 250,
+            "Latte": 250,
+            "Iced Coffee": 350,
+            "Iced Latte": 350,
+            "Iced Tea": 350,
+            "Cold Brew": 350,
+            "Croissant": 400,
+            "Blueberry Muffin": 450,
+            "Cinnamon Roll": 450,
+            "Scone": 500
+        };
+
+        
+        function updateTotal() {
+            let total = 0;
+            let selectedItems = document.querySelectorAll('.menu-item input:checked');
+
+            selectedItems.forEach(function (item) {
+                let itemName = item.value;
+                total += menuItems[itemName];
+            });
+
+            document.getElementById('total-amount').textContent = `Total: ${total} rs`;
+        }
+
+        function placeOrder(event) {
+            event.preventDefault();
+
+            let orderSummary = "Your order has been placed with the following items:\n";
+            let selectedItems = document.querySelectorAll('.menu-item input:checked');
+            selectedItems.forEach(function (item) {
+                orderSummary += `- ${item.value}\n`;
+            });
+            orderSummary += `Total: ${document.getElementById('total-amount').textContent.replace('Total: ', '')}`;
+
+            alert(orderSummary);
+            document.getElementById('order-form').reset();
+            updateTotal();
+        }
+    </script>
+</head>
+<body>
+    
+    
+    <section id="menu" class="menu">
+        <div class="menu-container">
+            <header>
+                <h1>Coffee Shop Menu</h1>
+            </header>
+            <div class="menu">
+                <form id="order-form" onsubmit="placeOrder(event)">
+                    <div class="category">
+                        <h2>Hot Drinks</h2>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Espresso" onclick="updateTotal()"> Espresso - 200rs</label>
+                        </div>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Americano" onclick="updateTotal()"> Americano - 150rs</label>
+                        </div>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Cappuccino" onclick="updateTotal()"> Cappuccino - 250rs</label>
+                        </div>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Latte" onclick="updateTotal()"> Latte - 250rs</label>
+                        </div>
+                    </div>
+                    <div class="category">
+                        <h2>Iced Drinks</h2>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Iced Coffee" onclick="updateTotal()"> Iced Coffee - 350rs</label>
+                        </div>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Iced Latte" onclick="updateTotal()"> Iced Latte - 350rs</label>
+                        </div>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Iced Tea" onclick="updateTotal()"> Iced Tea - 350rs</label>
+                        </div>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Cold Brew" onclick="updateTotal()"> Cold Brew - 350rs</label>
+                        </div>
+                    </div>
+                    <div class="category">
+                        <h2>Pastries</h2>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Croissant" onclick="updateTotal()"> Croissant - 400rs</label>
+                        </div>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Blueberry Muffin" onclick="updateTotal()"> Blueberry Muffin - 450rs</label>
+                        </div>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Cinnamon Roll" onclick="updateTotal()"> Cinnamon Roll - 450rs</label>
+                        </div>
+                        <div class="menu-item">
+                            <label><input type="checkbox" value="Scone" onclick="updateTotal()"> Scone - 500rs</label>
+                        </div>
+                    </div>
+
+                    <div class="total">
+                        <p id="total-amount">Total: 0 rs</p>
+                    </div>
+
+                    <button type="submit">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Menu</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #333;
+            padding: 10px 0;
+        }
+
+        header nav ul {
+            list-style-type: none;
+            text-align: center;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        header nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        
+        .menu {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .category {
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .category h2 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .menu-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .menu-card {
+            background-color: white;
+            padding: 20px;
+            width: 250px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: scale(1.05);
+        }
+
+        .coffee-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #3498db;
+            margin: 10px 0;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        
+        .order-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: center;
+            display: inline-block;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .order-btn:focus {
+            outline: 2px solid #2980b9;
+        }
+
+        .order-btn:active {
+            background-color: #1c638f;
+        }
+
+        
+        @media (max-width: 768px) {
+            .menu-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .menu-card {
+                width: 80%;
+                margin: 10px 0;
+            }
+
+            .order-btn {
+                width: 100%;
+                padding: 15px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="/menu.html">Menu</a></li>
+                <li><a href="/aboutus.html">About Us</a></li>
+                <li><a href="/contactus.html">Contact Us</a></li>
+                <li><a href="/address.html">Address</a></li>
+                <li><a href="/order.html">Order here</a></li>
+                <li><a href="/login.html">Login</a></li>
+                <li><a href="/payment.html">Payment</a></li> 
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="menu">
+       
+        <div class="category">
+            <h2>Hot Drinks</h2>
+            <div class="menu-cards">
+                <div class="menu-card">
+                    <img src="/espresso.jpeg" alt="Espresso" class="coffee-image">
+                    <h3>Espresso</h3>
+                    <p class="price">200rs</p>
+                    <p class="description">A rich and intense coffee made by forcing hot water through finely-ground coffee beans.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+                <div class="menu-card">
+                    <img src="/americano1.webp" alt="Americano" class="coffee-image">
+                    <h3>Americano</h3>
+                    <p class="price">150rs</p>
+                    <p class="description">A diluted espresso with hot water for a smooth yet bold flavor.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+                <div class="menu-card">
+                    <img src="/cappucino.webp" alt="Cappuccino" class="coffee-image">
+                    <h3>Cappuccino</h3>
+                    <p class="price">250rs</p>
+                    <p class="description">Espresso topped with steamed milk and a layer of foam for a creamy texture.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+                <div class="menu-card">
+                    <img src="/latte.jpeg" alt="Latte" class="coffee-image">
+                    <h3>Latte</h3>
+                    <p class="price">250rs</p>
+                    <p class="description">A smooth coffee with steamed milk and a light foam top.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="category">
+            <h2>Iced Drinks</h2>
+            <div class="menu-cards">
+                <div class="menu-card">
+                    <img src="/iced coffee.webp" alt="Iced Coffee" class="coffee-image">
+                    <h3>Iced Coffee</h3>
+                    <p class="price">350rs</p>
+                    <p class="description">A refreshing, chilled coffee served over ice.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+                <div class="menu-card">
+                    <img src="/iced latte.webp" alt="Iced Latte" class="coffee-image">
+                    <h3>Iced Latte</h3>
+                    <p class="price">350rs</p>
+                    <p class="description">Espresso with cold milk and ice for a smooth, cool experience.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+                <div class="menu-card">
+                    <img src="/iced  tea.webp" alt="Iced Tea" class="coffee-image">
+                    <h3>Iced Tea</h3>
+                    <p class="price">350rs</p>
+                    <p class="description">Chilled tea served over ice for a refreshing drink.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+                <div class="menu-card">
+                    <img src="/cold brew.webp" alt="Cold Brew" class="coffee-image">
+                    <h3>Cold Brew</h3>
+                    <p class="price">350rs</p>
+                    <p class="description">Cold-steeped coffee brewed slowly over 12 hours for a smooth taste.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="category">
+            <h2>Pastries</h2>
+            <div class="menu-cards">
+                <div class="menu-card">
+                    <img src="/croissant.webp" alt="Croissant" class="coffee-image">
+                    <h3>Croissant</h3>
+                    <p class="price">400rs</p>
+                    <p class="description">Buttery and flaky pastry, perfect with coffee.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+                <div class="menu-card">
+                    <img src="/blueberry muffin.webp" alt="Blueberry Muffin" class="coffee-image">
+                    <h3>Blueberry Muffin</h3>
+                    <p class="price">450rs</p>
+                    <p class="description">A moist muffin filled with blueberries for a sweet treat.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+                <div class="menu-card">
+                    <img src="/cinnamon roll.jpeg" alt="Cinnamon Roll" class="coffee-image">
+                    <h3>Cinnamon Roll</h3>
+                    <p class="price">450rs</p>
+                    <p class="description">Soft, spiced roll with a rich cinnamon filling.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+                <div class="menu-card">
+                    <img src="/scone.jpeg" alt="Scone" class="coffee-image">
+                    <h3>Scone</h3>
+                    <p class="price">500rs</p>
+                    <p class="description">A sweet, crumbly scone perfect with jam and cream.</p>
+                    <button class="order-btn">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
